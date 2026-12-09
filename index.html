@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kang Hankyul | Game Music Composer</title>
+<meta name="description" content="게임 음악 작곡가 강한결의 포트폴리오">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kang Hankyul | Game Music Composer">
+<meta property="og:description" content="게임 음악 작곡가 강한결의 포트폴리오">
+<meta property="og:image" content="https://hankyulhub.github.io/media/key/og.jpg">
+<meta property="og:url" content="https://hankyulhub.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#1e1e1e;--text:#5f5f5f;--soft:#9a9a9a;--line:#e6e6e6;--alt:#f5f5f5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--text);font:15px/1.8 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1440px;margin:0 auto;padding:0 max(4vw,20px)}
+.serif{font-family:"Libre Caslon Text",Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.26em;color:var(--ink);text-transform:uppercase}
+
+/* 상단 */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:70px}
+.logo{font-weight:700;font-size:16px;letter-spacing:.08em;color:var(--ink);white-space:nowrap}
+nav{display:flex;gap:30px;font-size:15px;color:#555}
+nav a{padding:10px 0}
+nav a:hover{color:var(--ink)}
+
+/* 메인 비주얼: 회사 참여작 */
+.hero{position:relative;height:min(78svh,720px);min-height:440px;overflow:hidden;background:#cfcfcf}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.hero img.on{opacity:1}
+.band{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.8);text-align:center;padding:clamp(36px,5vw,56px) 20px}
+.band h1{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.3}
+.band .role{margin:14px 0 0;font-size:17px;font-weight:600;color:var(--ink)}
+.band .cred{margin:10px auto 0;max-width:46em;font-size:15px;line-height:1.75;color:#555}
+.dots{position:absolute;left:0;right:0;bottom:30px;display:flex;justify-content:center;gap:12px}
+.dots button{all:unset;cursor:pointer;width:40px;height:20px;display:grid;align-items:center}
+.dots button::after{content:"";height:1px;background:rgba(255,255,255,.6)}
+.dots button.on::after{background:#fff;height:2px}
+.dots button:focus-visible{outline:1px solid #fff}
+
+/* 공통 */
+section{padding:clamp(84px,10vw,140px) 0}
+.title{text-align:center;margin-bottom:clamp(40px,5vw,60px)}
+.title h2{margin:0;font-size:clamp(22px,2.6vw,28px)}
+.title p{margin:16px auto 0;max-width:44em}
+.title .ko{display:block;margin-top:10px;font-size:15px;font-weight:600;color:var(--ink)}
+
+/* 작업 */
+.personal{background:var(--alt)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 24px}
+.item{all:unset;cursor:pointer;display:block;box-sizing:border-box;background:#fff;border:1px solid var(--line);transition:box-shadow .35s ease,transform .35s ease}
+.item:hover{box-shadow:0 14px 34px rgba(0,0,0,.08);transform:translateY(-3px)}
+.item .meta{display:block;padding:0 22px 24px}
+.ph{position:relative;aspect-ratio:16/9;overflow:hidden;background:#e4e4e4}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.item:hover .ph img{transform:scale(1.04)}
+.ph .lab{position:absolute;left:12px;top:12px;font-size:12px;font-weight:700;letter-spacing:.06em;color:#fff;background:rgba(0,0,0,.6);padding:5px 10px}
+.ph .lab.soon{background:#fff;color:var(--ink)}
+.ph .pl{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.pl svg{width:14px;height:14px;fill:#1e1e1e;margin-left:2px}
+.item:hover .pl,.item:focus-visible .pl{opacity:1}
+.item:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+.item .k,.item b,.item .one,.item .g{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .k{margin-top:18px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--soft)}
+.item b{margin-top:4px;font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.item .one{margin-top:2px;font-size:15px;color:var(--text)}
+.item .g{margin-top:4px;font-size:13px;color:#7a7a7a}
+.item.off{cursor:default}
+
+/* 소개 */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;max-width:820px;margin:0 auto;text-align:center}
+.cols h3{margin:0 0 16px;font-size:14px;letter-spacing:.2em}
+.cols p{margin:0;line-height:2}
+
+/* 연락 */
+.contact{background:var(--alt)}
+.contact ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;flex-wrap:wrap;gap:20px 64px;text-align:center}
+.contact li span{display:block;font-family:"Libre Caslon Text",Georgia,serif;font-size:12px;letter-spacing:.22em;color:var(--soft);margin-bottom:6px}
+.contact li{font-size:17px;color:var(--ink)}
+footer{border-top:1px solid var(--line);text-align:center;padding:34px 20px 44px;font-size:12px;color:var(--soft)}
+
+/* 팝업 */
+dialog{width:min(1040px,94vw);max-height:94vh;padding:0;border:0;background:#fff;color:var(--text);overflow:auto}
+dialog::backdrop{background:rgba(20,20,20,.82)}
+.player{aspect-ratio:16/9;background:#111}
+.player iframe,.player video{width:100%;height:100%;border:0;display:block}
+.desc{text-align:center;padding:44px clamp(20px,6vw,90px) 52px}
+.desc h3{margin:0;font-size:clamp(20px,2.2vw,26px);font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.desc .meta{margin:8px 0 24px;font-size:13px;color:var(--soft)}
+.desc p{margin:0 auto;max-width:40em}
+.desc .inst{margin-top:24px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+.x{position:fixed;top:14px;right:18px;width:48px;height:48px;border:0;background:none;font-size:34px;font-weight:200;color:#fff;cursor:pointer;line-height:1}
+
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.logo{font-size:13px;letter-spacing:.04em}nav{gap:12px;font-size:12px}header .wrap{gap:12px}.title p br{display:none}.dots{bottom:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero img,.ph img{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">KANG HANKYUL</a>
+    <nav><a href="#company">Company</a><a href="#personal">Personal</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<div class="hero" id="hero">
+  <div class="band">
+    <h1 class="serif">Kang Hankyul</h1>
+    <p class="role">넷마블네오 BGM파트 강한결</p>
+    <p class="cred">나 혼자만 레벨업 어라이즈 · 카르마 · 오버드라이브 · 뱀피르 · 왕좌의 게임 · 리니지2 레볼루션 · 블룸워커</p>
+  </div>
+  <div class="dots" id="dots"></div>
+</div>
+
+<section class="company" id="company">
+  <div class="wrap">
+    <div class="title"><h2 class="serif">Company Works</h2><span class="ko">넷마블네오 BGM파트 · 오케스트라 · 콰이어 · EDM · 칩튠</span></div>
+    <div class="grid" id="pro"></div>
+  </div>
+</section>
+
+<section class="personal" id="personal">
+  <div class="wrap">
+    <div class="title"><h2 class="serif">Personal Works</h2><span class="ko">게임 장면에 새로 곡을 입힌 리스코어 · 오케스트라 중심</span></div>
+    <div class="grid" id="own"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="title">
+      <h2 class="serif">About</h2>
+      <p>넷마블네오 BGM파트에서 나 혼자만 레벨업 시리즈, 뱀피르, 왕좌의 게임,<br>리니지2 레볼루션, 블룸워커의 음악 작업에 참여했습니다.<br>오케스트라부터 록 · 메탈, 일렉트로닉까지 장면에 맞는 장르로 인게임 BGM을 만듭니다.</p>
+    </div>
+    <div class="cols">
+      <div><h3 class="serif">Genre</h3><p>오케스트라 · 콰이어<br>하이브리드 · 일렉트로닉<br>록 · 메탈</p></div>
+      <div><h3 class="serif">In-game</h3><p>타이틀 · 로비 · 보스전 · 미니게임 BGM<br>인트로 + 루프 구성<br>사운드 레이어링과 믹싱</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="title"><h2 class="serif">Contact</h2></div>
+    <ul id="clist"></ul>
+  </div>
+</section>
+
+<footer>© 2026 Kang Hankyul. 영상과 이미지 속 게임 화면의 저작권은 각 게임사에 있습니다.</footer>
+
+<dialog id="dlg">
+  <button class="x" id="x" aria-label="닫기">×</button>
+  <div class="player" id="player"></div>
+  <div class="desc" id="desc"></div>
+</dialog>
+
+<script>
+{
+  /* ───── 여기만 고치면 됩니다 ─────
+     yt: 유튜브 주소를 넣으면 유튜브로 재생됩니다 ('일부 공개' 이상이어야 남들이 볼 수 있습니다).
+     src: 이 PC의 원본 영상 (미리보기용). 유튜브 주소를 넣으면 지워도 됩니다.
+     img: 썸네일, pos: 썸네일 가로 위치.
+     CONTACT: 값이 있는 것만 화면에 나옵니다. */
+  const CONTACT = {email:'', phone:'', resume:''};
+
+  // 첫 화면에서 넘어가는 회사 참여작 이미지
+  const HERO = [
+    // 첫 화면 이미지
+    ['나 혼자만 레벨업: 오버드라이브', 'media/key/od-hero2x.jpg', '75%']
+  ];
+
+  const W = [
+    // 회사작업
+    {id:'arise', group:'pro', title:'나 혼자만 레벨업: 어라이즈', kind:'Character Theme', one:'로비에서 흐르는 캐릭터 테마', genre:'서브컬처 · 피아노 · 아트코어',
+     img:'media/key/arise-og-clean.jpg',
+     text:'나 혼자만 레벨업: 어라이즈의 로비에서 흐르는 캐릭터 테마입니다. 실제 게임 화면에서 재생되는 모습을 그대로 담았습니다.'},
+    {id:'vampir', group:'pro', title:'뱀피르', kind:'Title Theme', one:'1주년 업데이트 타이틀', genre:'에픽 · 콰이어 · 앰비언스',
+     img:'media/key/vam-title-card.jpg',
+     text:'뱀피르 1주년 업데이트의 타이틀 화면 음악입니다.'},
+    {id:'l2r', group:'pro', title:'리니지2 레볼루션', kind:'Title Theme', one:'신서버 파푸리온 타이틀', genre:'에픽 오케스트라',
+     img:'media/key/lin-title-card.jpg',
+     text:'리니지2 레볼루션 신서버 파푸리온의 타이틀 화면 음악입니다.'},
+    {id:'od-lobby', group:'pro', title:'나 혼자만 레벨업: 오버드라이브', kind:'Lobby BGM', one:'로비 BGM', genre:'미니멀 EDM', tag:'LOBBY',
+     img:'media/key/od-capsule2x.jpg',
+     text:''},
+    {id:'od-minigame', group:'pro', title:'나 혼자만 레벨업: 오버드라이브', kind:'Mini Game', one:'미니게임 BGM', genre:'칩튠', tag:'MINI GAME',
+     img:'media/key/od-capsule2x.jpg',
+     text:''},
+
+    // 개인작업
+    {id:'stellar', group:'own', img:'media/key/cap/stellar-main_capsule_2x.jpg', title:'스텔라 블레이드', kind:'Boss Battle', one:'리듬과 베이스로 그린 로봇 보스', genre:'하이브리드 · 일렉트로닉 · 2024', loop:true,
+     text:'인간형 로봇 보스 레이븐과의 전투입니다. 선율보다 스타일리시한 리듬과 베이스로 곡을 끌고 가며 끝까지 긴장을 놓지 않게 했습니다. 오토메이션으로 소리에 움직임을 주고, 콰이어는 뒤로 물려 인트로부터 메카닉한 질감이 살아나도록 했습니다.',
+     inst:'Serum, HIVE 2, Omnisphere, Cinematic Studio Strings, Noire, Atlantis 2.0, Performance Samples Oceania, Ferrum, 8Dio New Rhythmic Aura, Evolution Devastator, Mosaic Keys, KSHMR Sample Pack, Evolve Mutations 2'},
+    {id:'liesofp', group:'own', img:'media/key/cap/liesofp-capsule_616x353.jpg', title:'P의 거짓', kind:'Boss Battle', one:'서사를 덜어내고 소리로 그린 아수라장', genre:'오케스트라 · 2024',
+     text:'지성 없이 거대한 덩치로 덤벼드는 인형, 축제 인도자와의 전투입니다. 선율과 서사를 덜어내고 리듬과 소리의 변화만으로 아수라장을 그렸습니다. 콰이어와 타이코는 일부러 빼고, 악기군마다 다양한 주법을 써서 기계 같은 움직임을 만들었습니다.',
+     inst:'Cinematic Studio Strings, Cinematic Studio Brass, Berlin Woodwinds, Spitfire Symphonic Brass, CineBrass PRO, CinePerc, Spitfire Percussion, HZ Percussion, Metropolis Ark 3'},
+    {id:'eldenring', group:'own', img:'media/key/cap/eldenring-capsule_616x353.jpg', title:'엘든 링', kind:'Boss Battle', one:'콰이어의 위압감, 타악과 금관의 기세', genre:'오케스트라 · 콰이어 · 2023', loop:true,
+     text:'전사의 피가 흐르는 왕, 고드프리와의 전투입니다. 콰이어로 위압감을, 타악기와 금관으로 전투의 기세를 세웠습니다. 타이코를 비롯한 여러 타악기를 겹쳐 질감을 만들고 Whoosh, Impact 같은 FX로 타격감을 더했습니다.',
+     inst:'Performance Samples Oceania, Cinematic Studio Strings, Symphobia 2, Berlin Woodwinds, Shakuhachi, Spitfire Symphonic Brass, Cinematic Studio Brass, CineBrass PRO, CinePerc, Spitfire Percussion, HZ Percussion, Action Strikes, Damage, Ferrum, Taiko Creator, Master Session Ensemble Woods'},
+    {id:'ninokuni', group:'own', title:'제2의 나라', kind:'Title Theme', one:'마림바와 목관이 대화하는 타이틀', genre:'오케스트라 · 2024',
+     img:'media/key/ninokuni-key.jpg',
+     text:'타이틀 화면의 그림처럼 산뜻하고 따뜻한 곡입니다. 솔로 악기로 잔잔하게 열고, 마림바와 목관이 서로 주고받으며 대화하듯 흘러갑니다. 곳곳에 어두운 화성을 넣고 리듬에 변화를 줘서 잔잔하되 지루하지 않게 했습니다.',
+     inst:'Noire, Joshua Bell Violin, AS Tina Guo Legato, Cinematic Studio Strings, Berlin Woodwinds, Hollywoodwinds, Spitfire Symphonic Brass, Cinematic Studio Brass, CinePerc, Spitfire Percussion, HZ Percussion, CineHarp'},
+    {id:'dnfduel', group:'own', img:'media/key/cap/dnfduel-capsule_616x353.jpg', title:'DNF DUEL', kind:'Battle BGM', one:'드럼과 기타를 겹겹이 쌓은 대전곡', genre:'록 · 메탈 · 2024', loop:true,
+     text:'2D 그림체와 던전앤파이터 세계관에 맞춘 록 · 메탈 대전곡입니다. 편곡만큼 사운드에 공을 들여 드럼 그루브에 소리를 겹겹이 쌓고, Serum으로 서브베이스와 양감을 보강했습니다. 아밍 같은 주법은 샘플로 처리하고, 드럼은 채널별로 따로 믹싱했습니다.',
+     inst:'Shreddage II, V-Metal, P4 Matt Halpern Signature Pack, Serum, Diva, JV-1080, Evolve Mutations, Mosaic Tape, Vintage Organs'},
+    {id:'sololv', group:'own', img:'media/key/sololv-key.jpg', title:'나 혼자만 레벨업', kind:'Cinematic', one:'가벼운 오케스트라와 기타의 트레일러', genre:'오케스트라 · 기타 · 2023',
+     text:'카툰 그림체의 트레일러에 맞춰 가벼운 오케스트라와 기타를 썼습니다. 장면에 따라 화성 없이 질감만으로 가는 구간을 두었고, 기존 소리에 여러 플러그인을 걸어 새로운 질감을 만들었습니다.',
+     inst:'Albion One, Cinematic Studio Strings, Symphobia 2, Berlin Woodwinds, Spitfire Symphonic Brass, CineBrass PRO, Taiko Creator, Action Strikes, Shreddage II, V-Metal Lite, Mosaic Keys / Bass / Pluck / Tape, Storm Choir Ultimate, 8Dio Requiem Pro'}
+  ];
+  const ytId = s => { if (!s) return ''; const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : s.trim(); };
+  W.forEach(w => { w.vid = ytId(w.yt); w.img = w.img || `media/${w.id}.jpg`; w.pos = w.pos || '50%'; });
+
+  // 메인 비주얼
+  const hero = document.getElementById('hero'), dots = document.getElementById('dots');
+  hero.insertAdjacentHTML('afterbegin', HERO.map(h => `<img src="${h[1]}" style="object-position:${h[2]} 50%" alt="">`).join(''));
+  dots.innerHTML = HERO.length < 2 ? '' : HERO.map(h => `<button type="button" aria-label="${h[0]}"></button>`).join('');
+  const himgs = [...hero.querySelectorAll('img')], hdots = [...dots.children];
+  let k = 0, timer = null;
+  const show = i => { k = i; himgs.forEach((m, j) => m.classList.toggle('on', j === k)); hdots.forEach((d, j) => d.classList.toggle('on', j === k)); };
+  const auto = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show((k + 1) % HERO.length), 4500); };
+  hdots.forEach((d, i) => d.addEventListener('click', () => { show(i); auto(); }));
+  show(0); if (HERO.length > 1) auto();
+
+  // 작업 카드
+  const play = '<span class="pl"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg></span>';
+  const card = w => {
+    const ph = `<div class="ph"><img src="${w.img}" style="object-position:${w.pos} 50%" alt="" loading="lazy">${w.empty ? '<span class="lab soon">COMING SOON</span>' : w.tag ? `<span class="lab">${w.tag}</span>` : ''}${w.empty ? '' : play}</div>`;
+    const txt = `<span class="meta"><span class="k">${w.kind.toUpperCase()}</span><b>${w.title}</b><span class="one">${w.one}</span><span class="g">${w.genre}</span></span>`;
+    return w.empty ? `<div class="item off">${ph}${txt}</div>` : `<button class="item" type="button" data-id="${w.id}">${ph}${txt}</button>`;
+  };
+  document.getElementById('pro').innerHTML = W.filter(w => w.group === 'pro').map(card).join('');
+  document.getElementById('own').innerHTML = W.filter(w => w.group === 'own').map(card).join('');
+
+  // 영상 팝업
+  const dlg = document.getElementById('dlg'), player = document.getElementById('player'), desc = document.getElementById('desc');
+  const openWork = id => {
+    const w = W.find(x => x.id === id); if (!w || w.empty) return;
+    player.innerHTML = w.vid
+      ? `<iframe src="https://www.youtube.com/embed/${w.vid}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${w.title}"></iframe>`
+      : `<video src="${w.src ? encodeURI(w.src) : `media/${w.id}.mp4`}" poster="${w.img}" controls autoplay playsinline></video>`;
+    const meta = [w.kind, w.group === 'pro' ? '넷마블네오' : '개인작업', w.genre, w.loop ? '인트로 + 루프' : ''].filter(Boolean).join('  ·  ');
+    desc.innerHTML = `<h3>${w.title}</h3><p class="meta">${meta}</p>${w.text ? `<p>${w.text}</p>` : ""}${w.inst ? `<p class="inst">${w.inst}</p>` : ''}`;
+    dlg.showModal();
+  };
+  document.addEventListener('click', e => { const t = e.target.closest('.item[data-id]'); if (t) openWork(t.dataset.id); });
+  dlg.addEventListener('close', () => { player.innerHTML = ''; });
+  document.getElementById('x').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  // 연락처
+  const C = [['E-mail', CONTACT.email, CONTACT.email && 'mailto:' + CONTACT.email], ['Phone', CONTACT.phone, ''], ['Resume', CONTACT.resume && '이력서 보기', CONTACT.resume]].filter(c => c[1]);
+  document.getElementById('clist').innerHTML = (C.length ? C : [['E-mail', '연락처를 입력해 주세요', '']])
+    .map(c => `<li><span>${c[0].toUpperCase()}</span>${c[2] ? `<a href="${c[2]}" target="_blank" rel="noopener">${c[1]}</a>` : c[1]}</li>`).join('');
+}
+</script>
+</body>
+</html>
