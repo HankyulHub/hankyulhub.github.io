@@ -98,7 +98,28 @@ dialog::backdrop{background:rgba(20,20,20,.82)}
 .x{position:fixed;top:14px;right:18px;width:48px;height:48px;border:0;background:none;font-size:34px;font-weight:200;color:#fff;cursor:pointer;line-height:1}
 
 @media(max-width:960px){.grid{gap:28px 16px}.item .meta{padding:0 14px 18px}}
-@media(max-width:600px){.hero{height:400px;min-height:0}.band{padding:26px 16px}.band .role{font-size:15px}.band .cred{font-size:13px}.grid{gap:18px 8px}.item .meta{display:none}.ph .pl{width:22px;height:22px;right:5px;bottom:5px}.ph .pl svg{width:9px;height:9px;margin-left:1px}.ph .lab{left:6px;top:6px;font-size:9px;padding:3px 6px}.cols{grid-template-columns:minmax(0,1fr)}.logo{font-size:13px;letter-spacing:.04em}nav{gap:12px;font-size:12px}header .wrap{gap:12px}.title p br{display:none}.dots{bottom:12px}}
+@media(max-width:600px){
+  .hero{height:400px;min-height:0}.band{padding:26px 16px}.band .role{font-size:15px}.band .cred{font-size:13px}
+  /* 폰: 카드를 한 줄에 하나, 썸네일 왼쪽 · 글 오른쪽 */
+  .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .item{flex-direction:row;align-items:center}
+  .item .ph{flex:0 0 44%}
+  .item .meta{display:block;flex:1;padding:10px 14px}
+  .item .k{margin-top:0;font-size:11px;letter-spacing:.08em}
+  .item b{margin-top:2px;font-size:15px;white-space:normal;line-height:1.4}
+  .item .one{font-size:13px;line-height:1.5}
+  .item .g{display:none}
+  .ph .pl{width:32px;height:32px;right:8px;bottom:8px}.ph .pl svg{width:11px;height:11px}
+  .ph .lab{left:8px;top:8px;font-size:10px;padding:3px 7px}
+  .cols{grid-template-columns:minmax(0,1fr)}
+  /* 폰: 이름은 첫 화면에 크게 있으니 위쪽에는 메뉴만 */
+  .logo{display:none}
+  header .wrap{height:56px;justify-content:center}
+  nav{width:100%;justify-content:space-between;gap:0;font-size:14px}
+  nav a{display:flex;align-items:center;min-height:44px;padding:0 6px}
+  html{scroll-padding-top:56px}
+  .title p br{display:none}.dots{bottom:12px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero img,.ph img{transition:none}}
 </style>
 </head>
@@ -141,7 +162,7 @@ dialog::backdrop{background:rgba(20,20,20,.82)}
       <p>넷마블네오 BGM파트에서 나 혼자만 레벨업 시리즈, 뱀피르, 왕좌의 게임, <br>리니지2 레볼루션, 블룸워커의 음악 작업에 참여했습니다. <br>오케스트라부터 록 · 메탈, 일렉트로닉까지 장면에 맞는 장르로 인게임 BGM을 만듭니다.</p>
     </div>
     <div class="cols">
-      <div><h3 class="serif">Genre</h3><p>오케스트라 · 콰이어<br>하이브리드 · 일렉트로닉<br>록 · 메탈</p></div>
+      <div><h3 class="serif">Genre</h3><p>오케스트라 · 콰이어 · 챔버<br>하이브리드 · EDM · 칩튠<br>록 · 메탈 · 아트코어</p></div>
       <div><h3 class="serif">In-game</h3><p>타이틀 · 로비 · 보스전 · 미니게임 BGM<br>인트로 + 루프 구성<br>사운드 레이어링과 믹싱</p></div>
     </div>
   </div>
@@ -190,10 +211,10 @@ dialog::backdrop{background:rgba(20,20,20,.82)}
      text:'리니지2 레볼루션 신서버 파푸리온의 타이틀 화면 음악입니다.'},
     {id:'od-lobby', group:'pro', title:'나 혼자만 레벨업: 오버드라이브', kind:'Lobby BGM', one:'로비 BGM', genre:'미니멀 EDM', tag:'LOBBY',
      img:'media/key/od-capsule2x.jpg',
-     text:''},
+     text:'나 혼자만 레벨업: 오버드라이브의 로비 음악입니다. 오래 머무는 화면이라 귀가 피로하지 않게, 담백한 미니멀 EDM으로 길게 이어지도록 만들었습니다.'},
     {id:'od-minigame', group:'pro', title:'나 혼자만 레벨업: 오버드라이브', kind:'Mini Game', one:'미니게임 BGM', genre:'칩튠', tag:'MINI GAME',
      img:'media/key/od-capsule2x.jpg',
-     text:''},
+     text:'나 혼자만 레벨업: 오버드라이브의 미니게임 음악입니다. 짧게 반복되는 플레이에 맞춰 가볍고 경쾌한 칩튠으로 만들었습니다.'},
 
     // 개인작업
     {id:'stellar', group:'own', img:'media/key/cap/stellar-main_capsule_2x.jpg', title:'스텔라 블레이드', kind:'Boss Battle', one:'리듬과 베이스로 그린 로봇 보스', genre:'하이브리드 · 일렉트로닉 · 2024', loop:true,
