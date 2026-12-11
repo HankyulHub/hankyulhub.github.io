@@ -254,7 +254,7 @@ dialog::backdrop{background:rgba(20,20,20,.82)}
   // 작업 카드
   const play = '<span class="pl"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg></span>';
   const card = w => {
-    const ph = `<div class="ph"><img src="${w.img}" style="object-position:${w.pos} 50%" alt="" loading="lazy">${w.empty ? '<span class="lab soon">COMING SOON</span>' : w.tag ? `<span class="lab">${w.tag}</span>` : ''}${w.empty ? '' : play}</div>`;
+    const ph = `<div class="ph"><img src="${w.img}" style="object-position:${w.pos} 50%" alt="" loading="lazy">${w.empty ? '<span class="lab soon">COMING SOON</span>' : `<span class="lab">${w.tag || w.kind.toUpperCase()}</span>`}${w.empty ? '' : play}</div>`;
     const txt = `<span class="meta"><span class="k">${w.kind.toUpperCase()}</span><b>${w.title}</b>${w.one ? `<span class="one">${w.one}</span>` : ''}<span class="g">${w.genre}</span></span>`;
     return w.empty ? `<div class="item off">${ph}${txt}</div>` : `<button class="item" type="button" data-id="${w.id}">${ph}${txt}</button>`;
   };
