@@ -40,6 +40,7 @@ nav a:hover{color:var(--ink)}
 .band h1{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.3}
 .band .role{margin:14px 0 0;font-size:17px;font-weight:600;color:var(--ink)}
 .band .cred{margin:10px auto 0;max-width:46em;font-size:15px;line-height:1.75;color:#555}
+.band .cred span{white-space:nowrap}
 .dots{position:absolute;left:0;right:0;bottom:30px;display:flex;justify-content:center;gap:12px}
 .dots button{all:unset;cursor:pointer;width:40px;height:20px;display:grid;align-items:center}
 .dots button::after{content:"";height:1px;background:rgba(255,255,255,.6)}
@@ -75,9 +76,8 @@ section{padding:clamp(84px,10vw,140px) 0}
 .ph .pl{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .pl svg{width:14px;height:14px;fill:#1e1e1e;margin-left:2px}
 .item:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
-.item .k,.item b,.item .one,.item .g{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.item .k{margin-top:18px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--soft)}
-.item b{margin-top:4px;font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.item b,.item .one,.item .g{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item b{margin-top:20px;font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
 .item .one{margin-top:2px;font-size:15px;color:var(--text)}
 .item .g{margin-top:4px;font-size:13px;color:#7a7a7a}
 .item.off{cursor:default}
@@ -114,7 +114,6 @@ dialog::backdrop{background:rgba(20,20,20,.82)}
   .item{flex-direction:row;align-items:center}
   .item .ph{flex:0 0 44%}
   .item .meta{display:block;flex:1;padding:10px 14px}
-  .item .k{margin-top:0;font-size:11px;letter-spacing:.08em}
   .item b{margin-top:2px;font-size:15px;white-space:normal;line-height:1.4}
   .item .one{font-size:13px;line-height:1.5}
   /* 폰: 둘째 줄이 있으면 장르는 숨기고, 없으면(개인작업) 장르를 보여줌 */
@@ -151,7 +150,7 @@ dialog::backdrop{background:rgba(20,20,20,.82)}
   <div class="band">
     <h1 class="serif">Kang Hankyul</h1>
     <p class="role">넷마블네오 BGM파트 강한결</p>
-    <p class="cred">나 혼자만 레벨업 어라이즈 · 카르마 · 오버드라이브 · 뱀피르 · 왕좌의 게임 · 리니지2 레볼루션</p>
+    <p class="cred"><span>나 혼자만 레벨업 어라이즈 ·</span> <span>카르마 ·</span> <span>오버드라이브 ·</span> <span>뱀피르 ·</span> <span>왕좌의 게임 ·</span> <span>리니지2 레볼루션</span></p>
   </div>
   <div class="dots" id="dots"></div>
 </div>
@@ -281,7 +280,7 @@ dialog::backdrop{background:rgba(20,20,20,.82)}
   const play = '<span class="pl"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg></span>';
   const card = w => {
     const ph = `<div class="ph"><img src="${w.img}" style="object-position:${w.pos} 50%" alt="" loading="lazy">${w.empty ? '<span class="lab soon">COMING SOON</span>' : `<span class="lab">${w.tag || w.kind.toUpperCase()}</span>`}${w.empty ? '' : play}</div>`;
-    const txt = `<span class="meta"><span class="k">${w.kind.toUpperCase()}</span><b>${w.title}</b>${w.one ? `<span class="one">${w.one}</span>` : ''}<span class="g">${w.genre}</span></span>`;
+    const txt = `<span class="meta"><b>${w.title}</b>${w.one ? `<span class="one">${w.one}</span>` : ''}<span class="g">${w.genre}</span></span>`;
     return w.empty ? `<div class="item off">${ph}${txt}</div>` : `<button class="item" type="button" data-id="${w.id}">${ph}${txt}</button>`;
   };
   document.getElementById('pro').innerHTML = W.filter(w => w.group === 'pro').map(card).join('');
