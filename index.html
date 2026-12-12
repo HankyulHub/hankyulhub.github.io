@@ -60,13 +60,12 @@ section{padding:clamp(84px,10vw,140px) 0}
 .credits .ch h3{margin:0;font-size:clamp(17px,1.9vw,20px)}
 .credits .ch span{display:block;margin-top:8px;font-size:14px;color:var(--text)}
 .clist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--line)}
-.cr{display:flex;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
-.cr .th{flex:0 0 160px;aspect-ratio:16/9;overflow:hidden;background:#e4e4e4}
+.cr{display:flex;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.cr .th{flex:0 0 128px;aspect-ratio:16/9;overflow:hidden;background:#e4e4e4}
 .cr .th img{width:100%;height:100%;object-fit:cover;display:block}
 .cr .tx{min-width:0}
 .cr b{display:block;font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
-.cr b small{margin-left:8px;font-size:13px;font-weight:600;color:var(--soft)}
-.cr p{margin:4px 0 0;font-size:13px;line-height:1.65;color:var(--text)}
+.cr b small{display:block;margin-top:2px;font-size:13px;font-weight:500;color:var(--soft)}
 .personal{background:var(--alt)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 24px}
 .item{all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;box-sizing:border-box;background:#fff;border:1px solid var(--line);transition:box-shadow .35s ease,transform .35s ease}
@@ -131,8 +130,7 @@ dialog::backdrop{background:rgba(20,20,20,.82)}
   .cr{gap:14px;padding:12px 0}
   .cr .th{flex-basis:38%}
   .cr b{font-size:15px}
-  .cr b small{display:block;margin:2px 0 0;font-size:12px}
-  .cr p{font-size:12px}
+  .cr b small{font-size:12px}
   /* 폰: 이름은 첫 화면에 크게 있으니 위쪽에는 메뉴만 */
   .logo{display:none}
   header .wrap{height:56px;justify-content:center}
@@ -167,7 +165,7 @@ dialog::backdrop{background:rgba(20,20,20,.82)}
     <div class="title"><h2 class="serif">Company Works</h2><span class="ko">넷마블네오 BGM파트 · 오케스트라 · 콰이어 · EDM · 칩튠</span></div>
     <div class="grid" id="pro"></div>
     <div class="credits">
-      <div class="ch"><h3 class="serif">All Credits</h3><span>7개 프로젝트 · 50곡 이상 (징글 포함)</span></div>
+      <div class="ch"><h3 class="serif">All Credits</h3><span>7개 프로젝트 · 40곡 이상</span></div>
       <div class="clist" id="credits"></div>
     </div>
   </div>
@@ -295,16 +293,16 @@ dialog::backdrop{background:rgba(20,20,20,.82)}
 
   // 전체 참여작 (경력기술서 기준)
   const CREDITS = [
-    ['나 혼자만 레벨업: 어라이즈', '14곡 · 메인 프로젝트', 'media/key/arise-og-clean.jpg', '타이틀 1 · 메인 보스 2 · 캐릭터 테마 3 · PvP 테마 1 · 징글 7'],
-    ['나 혼자만 레벨업: 오버드라이브', '14곡', 'media/key/od-capsule2x.jpg', '일반 전투 5 · 에픽 전투 4 · 서브 타이틀 1 · 로비 1 · 미니게임 1 · 징글 2'],
-    ['나 혼자만 레벨업: 카르마', '7곡 · 출시 예정', 'media/key/karma-og.jpg', '타이틀 · 로비 · 던전 UI · 미니게임 · 일반 전투 · 보스 · 앰비언스'],
-    ['리니지2 레볼루션', '8곡', 'media/key/lin-title-card.jpg', '타이틀 2 · 콜라보 마을 1 · 일반 던전 1 · 보스 1 · 엘리트 보스 1 · 초월 변신체 1 · 레이드 1'],
-    ['뱀피르', '4곡', 'media/key/vam-title-card.jpg', '타이틀 1 · 필드 1 · 레이드 2'],
-    ['왕좌의 게임: 킹스로드', '4곡', 'media/key/credit/kingsroad.jpg', '필드 전투 4 · BGM 큐잉'],
-    ['블룸워커', '1곡 · 진행 예정', 'media/key/credit/bloomwalker.jpg', '필드 1']
+    ['나 혼자만 레벨업: 어라이즈', '14곡 · 메인 프로젝트', 'media/key/arise-og-clean.jpg'],
+    ['나 혼자만 레벨업: 오버드라이브', '14곡', 'media/key/od-capsule2x.jpg'],
+    ['나 혼자만 레벨업: 카르마', '7곡 · 출시 예정', 'media/key/karma-og.jpg'],
+    ['리니지2 레볼루션', '8곡', 'media/key/lin-title-card.jpg'],
+    ['뱀피르', '4곡', 'media/key/vam-title-card.jpg'],
+    ['왕좌의 게임: 킹스로드', '4곡', 'media/key/credit/kingsroad.jpg'],
+    ['블룸워커', '1곡 · 진행 예정', 'media/key/credit/bloomwalker.jpg']
   ];
-  document.getElementById('credits').innerHTML = CREDITS.map(([t, n, img, d]) =>
-    `<div class="cr"><div class="th"><img src="${img}" alt="" loading="lazy"></div><div class="tx"><b>${t}<small>${n}</small></b><p>${d}</p></div></div>`).join('');
+  document.getElementById('credits').innerHTML = CREDITS.map(([t, n, img]) =>
+    `<div class="cr"><div class="th"><img src="${img}" alt="" loading="lazy"></div><div class="tx"><b>${t}<small>${n}</small></b></div></div>`).join('');
 
   // 영상 팝업
   const dlg = document.getElementById('dlg'), player = document.getElementById('player'), desc = document.getElementById('desc');
