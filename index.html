@@ -92,7 +92,7 @@ dialog::backdrop{background:rgba(20,20,20,.82)}
 .player iframe,.player video{width:100%;height:100%;border:0;display:block}
 .desc{text-align:center;padding:44px clamp(20px,6vw,90px) 52px}
 .desc h3{margin:0;font-size:clamp(20px,2.2vw,26px);font-weight:800;color:var(--ink);letter-spacing:-.02em}
-.desc .meta{margin:8px 0 24px;font-size:13px;color:var(--soft)}
+.desc .meta{margin:8px auto 24px;font-size:13px;color:var(--soft)}
 .desc p{margin:0 auto;max-width:40em}
 .desc .inst{margin-top:24px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 .x{position:fixed;top:14px;right:18px;width:48px;height:48px;border:0;background:none;font-size:34px;font-weight:200;color:#fff;cursor:pointer;line-height:1}
@@ -200,24 +200,28 @@ dialog::backdrop{background:rgba(20,20,20,.82)}
 
   const W = [
     // 회사작업
-    // novid: 영상 준비 전, 카드만 보이고 눌러도 안 열림
+    // novid: 영상 준비 전, 창은 뜨고 영상 자리만 비어 있음
     {id:'od-lobby', group:'pro', title:'나 혼자만 레벨업: 오버드라이브', kind:'Lobby BGM', one:'로비 BGM', genre:'미니멀 EDM', tag:'LOBBY',
      img:'media/key/od-capsule2x.jpg',
-     text:'나 혼자만 레벨업: 오버드라이브의 로비 음악입니다. 오래 머무는 화면이라 귀가 피로하지 않게 담백한 노래로 이어지게 만들었습니다.'},
+     text:'나 혼자만 레벨업: 오버드라이브의 로비 음악입니다.<br>오래 머무는 화면이라 귀가 피로하지 않게 담백한 노래로 이어지게 만들었습니다.'},
     {id:'od-minigame', group:'pro', title:'나 혼자만 레벨업: 오버드라이브', kind:'Mini Game', one:'미니게임 BGM', genre:'칩튠', tag:'MINI GAME',
      img:'media/key/od-capsule2x.jpg',
-     text:'나 혼자만 레벨업: 오버드라이브의 미니게임 음악입니다. 짧게 반복되는 플레이에 맞춰 가볍고 경쾌한 칩튠으로 만들었습니다.'},
+     text:'나 혼자만 레벨업: 오버드라이브의 미니게임 음악입니다.<br>레트로한 느낌의 8bit 칩튠으로 가볍게 만들었습니다.'},
     {id:'od-boss', group:'pro', title:'나 혼자만 레벨업: 오버드라이브', kind:'Boss Battle', one:'보스전 BGM', genre:'하이브리드 EDM', tag:'BOSS', novid:true,
-     img:'media/key/od-capsule2x.jpg'},
+     img:'media/key/od-capsule2x.jpg',
+     text:'나 혼자만 레벨업: 오버드라이브의 보스전 음악입니다.<br>하이브리드 EDM으로 보스전의 긴장감과 속도감을 살렸습니다.'},
     {id:'karma-dungeon', group:'pro', title:'나 혼자만 레벨업: KARMA', kind:'Dungeon UI', one:'던전 UI BGM', genre:'미니멀 베이스', tag:'DUNGEON UI', novid:true,
-     img:'media/key/karma-og.jpg'},
+     img:'media/key/karma-og.jpg',
+     text:'나 혼자만 레벨업: KARMA의 던전 UI 음악입니다.'},
     {id:'karma-battle', group:'pro', title:'나 혼자만 레벨업: KARMA', kind:'Battle BGM', one:'배틀 BGM', genre:'메탈', tag:'BATTLE', novid:true,
-     img:'media/key/karma-og.jpg'},
+     img:'media/key/karma-og.jpg',
+     text:'나 혼자만 레벨업: KARMA의 배틀 음악입니다.'},
     {id:'karma-title', group:'pro', title:'나 혼자만 레벨업: KARMA', kind:'Title Theme', one:'타이틀', genre:'하이브리드 EDM', tag:'TITLE', novid:true,
-     img:'media/key/karma-og.jpg'},
+     img:'media/key/karma-og.jpg',
+     text:'나 혼자만 레벨업: KARMA의 타이틀 음악입니다.'},
     {id:'arise', group:'pro', title:'나 혼자만 레벨업: 어라이즈', kind:'Character Theme', tag:'CHARACTER', one:'캐릭터 테마', genre:'서브컬처 · 피아노 · 아트코어',
      img:'media/key/arise-og-clean.jpg',
-     text:'나 혼자만 레벨업: 어라이즈의 캐릭터 테마입니다. 실제 게임 화면에서 재생되는 모습을 그대로 담았습니다.'},
+     text:'나 혼자만 레벨업: 어라이즈의 캐릭터 테마입니다.<br>이세계 피아니스트라는 캐릭터 컨셉에 맞춰 아트코어로 만들었습니다.'},
     {id:'vampir', group:'pro', title:'뱀피르', kind:'Title Theme', tag:'TITLE', one:'1주년 업데이트 타이틀', genre:'에픽 · 콰이어 · 앰비언스',
      img:'media/key/vam-title-card.jpg',
      text:'뱀피르 1주년 업데이트의 타이틀 화면 음악입니다.'},
@@ -227,24 +231,18 @@ dialog::backdrop{background:rgba(20,20,20,.82)}
 
     // 개인작업
     {id:'stellar', group:'own', img:'media/key/cap/stellar-main_capsule_2x.jpg', title:'스텔라 블레이드', kind:'Boss Battle', genre:'하이브리드 · 일렉트로닉', loop:true,
-     text:'인간형 로봇 보스 레이븐과의 전투입니다. 선율보다 스타일리시한 리듬과 베이스로 곡을 끌고 가며 끝까지 긴장을 놓지 않게 했습니다. 오토메이션으로 소리에 움직임을 주고, 콰이어는 뒤로 물려 인트로부터 메카닉한 질감이 살아나도록 했습니다.',
-     inst:'Serum, HIVE 2, Omnisphere, Cinematic Studio Strings, Noire, Atlantis 2.0, Performance Samples Oceania, Ferrum, 8Dio New Rhythmic Aura, Evolution Devastator, Mosaic Keys, KSHMR Sample Pack, Evolve Mutations 2'},
+     text:'인간형 로봇 보스 레이븐과의 전투 음악입니다.<br>선율보다 리듬과 베이스로 곡을 끌고 가며 메카닉한 질감을 살렸습니다.'},
     {id:'liesofp', group:'own', img:'media/key/cap/liesofp-capsule_616x353.jpg', title:'P의 거짓', kind:'Boss Battle', genre:'에픽 오케스트라',
-     text:'지성 없이 거대한 덩치로 덤벼드는 인형, 축제 인도자와의 전투입니다. 선율과 서사를 덜어내고 리듬과 소리의 변화만으로 아수라장을 그렸습니다. 콰이어와 타이코는 일부러 빼고, 악기군마다 다양한 주법을 써서 기계 같은 움직임을 만들었습니다.',
-     inst:'Cinematic Studio Strings, Cinematic Studio Brass, Berlin Woodwinds, Spitfire Symphonic Brass, CineBrass PRO, CinePerc, Spitfire Percussion, HZ Percussion, Metropolis Ark 3'},
+     text:'거대한 인형 보스, 축제 인도자와의 전투 음악입니다.<br>선율을 덜어내고 리듬과 주법의 변화로 기계 같은 움직임을 그렸습니다.'},
     {id:'eldenring', group:'own', img:'media/key/cap/eldenring-capsule_616x353.jpg', title:'엘든 링', kind:'Boss Battle', genre:'에픽 오케스트라', loop:true,
-     text:'전사의 피가 흐르는 왕, 고드프리와의 전투입니다. 콰이어로 위압감을, 타악기와 금관으로 전투의 기세를 세웠습니다. 타이코를 비롯한 여러 타악기를 겹쳐 질감을 만들고 Whoosh, Impact 같은 FX로 타격감을 더했습니다.',
-     inst:'Performance Samples Oceania, Cinematic Studio Strings, Symphobia 2, Berlin Woodwinds, Shakuhachi, Spitfire Symphonic Brass, Cinematic Studio Brass, CineBrass PRO, CinePerc, Spitfire Percussion, HZ Percussion, Action Strikes, Damage, Ferrum, Taiko Creator, Master Session Ensemble Woods'},
+     text:'보스 고드프리와의 전투 음악입니다.<br>콰이어로 위압감을, 타악기와 금관으로 전투의 기세를 세웠습니다.'},
     {id:'ninokuni', group:'own', title:'제2의 나라', kind:'Title Theme', tag:'TITLE', genre:'오케스트라',
      img:'media/key/ninokuni-key.jpg',
-     text:'타이틀 화면의 그림처럼 산뜻하고 따뜻한 곡입니다. 솔로 악기로 잔잔하게 열고, 마림바와 목관이 서로 주고받으며 대화하듯 흘러갑니다. 곳곳에 어두운 화성을 넣고 리듬에 변화를 줘서 잔잔하되 지루하지 않게 했습니다.',
-     inst:'Noire, Joshua Bell Violin, AS Tina Guo Legato, Cinematic Studio Strings, Berlin Woodwinds, Hollywoodwinds, Spitfire Symphonic Brass, Cinematic Studio Brass, CinePerc, Spitfire Percussion, HZ Percussion, CineHarp'},
+     text:'타이틀 화면의 그림처럼 산뜻하고 따뜻한 곡입니다.<br>마림바와 목관이 대화하듯 주고받으며 흘러갑니다.'},
     {id:'dnfduel', group:'own', img:'media/key/cap/dnfduel-capsule_616x353.jpg', title:'DNF DUEL', kind:'Battle BGM', genre:'메탈', loop:true,
-     text:'2D 그림체와 던전앤파이터 세계관에 맞춘 메탈 대전곡입니다. 편곡만큼 사운드에 공을 들여 드럼 그루브에 소리를 겹겹이 쌓고, Serum으로 서브베이스와 양감을 보강했습니다. 아밍 같은 주법은 샘플로 처리하고, 드럼은 채널별로 따로 믹싱했습니다.',
-     inst:'Shreddage II, V-Metal, P4 Matt Halpern Signature Pack, Serum, Diva, JV-1080, Evolve Mutations, Mosaic Tape, Vintage Organs'},
+     text:'던전앤파이터 세계관에 맞춘 메탈 대전곡입니다.<br>드럼 그루브 위에 소리를 겹겹이 쌓아 사운드에 공을 들였습니다.'},
     {id:'sololv', group:'own', img:'media/key/sololv-key.jpg', title:'나 혼자만 레벨업', kind:'Cinematic', genre:'하이브리드 오케스트라',
-     text:'카툰 그림체의 트레일러에 맞춰 가벼운 오케스트라와 기타를 썼습니다. 장면에 따라 화성 없이 질감만으로 가는 구간을 두었고, 기존 소리에 여러 플러그인을 걸어 새로운 질감을 만들었습니다.',
-     inst:'Albion One, Cinematic Studio Strings, Symphobia 2, Berlin Woodwinds, Spitfire Symphonic Brass, CineBrass PRO, Taiko Creator, Action Strikes, Shreddage II, V-Metal Lite, Mosaic Keys / Bass / Pluck / Tape, Storm Choir Ultimate, 8Dio Requiem Pro'}
+     text:'카툰 그림체의 트레일러에 맞춘 시네마틱 음악입니다.<br>가벼운 오케스트라와 기타로 장면을 따라가게 만들었습니다.'}
   ];
   const ytId = s => { if (!s) return ''; const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : s.trim(); };
   W.forEach(w => { w.vid = ytId(w.yt); w.img = w.img || `media/${w.id}.jpg`; w.pos = w.pos || '50%'; });
@@ -265,7 +263,7 @@ dialog::backdrop{background:rgba(20,20,20,.82)}
   const card = w => {
     const ph = `<div class="ph"><img src="${w.img}" style="object-position:${w.pos} 50%" alt="" loading="lazy">${w.empty ? '<span class="lab soon">COMING SOON</span>' : `<span class="lab">${w.tag || w.kind.toUpperCase()}</span>`}${w.empty ? '' : play}</div>`;
     const txt = `<span class="meta"><span class="k">${w.kind.toUpperCase()}</span><b>${w.title}</b>${w.one ? `<span class="one">${w.one}</span>` : ''}<span class="g">${w.genre}</span></span>`;
-    return w.empty ? `<div class="item off">${ph}${txt}</div>` : `<button class="item" type="button"${w.novid ? '' : ` data-id="${w.id}"`}>${ph}${txt}</button>`;
+    return w.empty ? `<div class="item off">${ph}${txt}</div>` : `<button class="item" type="button" data-id="${w.id}">${ph}${txt}</button>`;
   };
   document.getElementById('pro').innerHTML = W.filter(w => w.group === 'pro').map(card).join('');
   document.getElementById('own').innerHTML = W.filter(w => w.group === 'own').map(card).join('');
@@ -274,7 +272,7 @@ dialog::backdrop{background:rgba(20,20,20,.82)}
   const dlg = document.getElementById('dlg'), player = document.getElementById('player'), desc = document.getElementById('desc');
   const openWork = id => {
     const w = W.find(x => x.id === id); if (!w || w.empty) return;
-    player.innerHTML = w.vid
+    player.innerHTML = w.novid ? '' : w.vid
       ? `<iframe src="https://www.youtube.com/embed/${w.vid}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${w.title}"></iframe>`
       : `<video src="${w.src ? encodeURI(w.src) : `media/${w.id}.mp4`}" poster="${w.img}" controls autoplay playsinline></video>`;
     const meta = [w.kind, w.group === 'pro' ? '넷마블네오' : '개인작업', w.genre, w.loop ? '인트로 + 루프' : ''].filter(Boolean).join('  ·  ');
