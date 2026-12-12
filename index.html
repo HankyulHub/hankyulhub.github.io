@@ -54,18 +54,15 @@ section{padding:clamp(84px,10vw,140px) 0}
 .title .ko{display:block;margin-top:10px;font-size:15px;font-weight:600;color:var(--ink)}
 
 /* 작업 */
-/* 전체 참여작: 영상 카드 아래, 프로젝트마다 썸네일 + 곡 정보만 */
-.credits{margin-top:clamp(72px,8vw,110px)}
+/* 전체 참여작: 영상 카드 아래, 썸네일 없이 게임 이름 · 곡 수만 */
+.credits{margin:clamp(72px,8vw,110px) auto 0;max-width:900px}
 .credits .ch{text-align:center;margin-bottom:34px}
 .credits .ch h3{margin:0;font-size:clamp(17px,1.9vw,20px)}
 .credits .ch span{display:block;margin-top:8px;font-size:14px;color:var(--text)}
 .clist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--line)}
-.cr{display:flex;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.cr .th{flex:0 0 128px;aspect-ratio:16/9;overflow:hidden;background:#e4e4e4}
-.cr .th img{width:100%;height:100%;object-fit:cover;display:block}
-.cr .tx{min-width:0}
-.cr b{display:block;font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
-.cr b small{display:block;margin-top:2px;font-size:13px;font-weight:500;color:var(--soft)}
+.cr{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cr b{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.cr span{font-size:13px;color:var(--soft);white-space:nowrap}
 .personal{background:var(--alt)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 24px}
 .item{all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;box-sizing:border-box;background:#fff;border:1px solid var(--line);transition:box-shadow .35s ease,transform .35s ease}
@@ -127,10 +124,9 @@ dialog::backdrop{background:rgba(20,20,20,.82)}
   .ph .pl,.ph .lab{display:none}
   .cols{grid-template-columns:minmax(0,1fr)}
   .clist{grid-template-columns:minmax(0,1fr)}
-  .cr{gap:14px;padding:12px 0}
-  .cr .th{flex-basis:38%}
-  .cr b{font-size:15px}
-  .cr b small{font-size:12px}
+  .cr{padding:13px 0}
+  .cr b{font-size:14px}
+  .cr span{font-size:12px}
   /* 폰: 이름은 첫 화면에 크게 있으니 위쪽에는 메뉴만 */
   .logo{display:none}
   header .wrap{height:56px;justify-content:center}
@@ -300,8 +296,8 @@ dialog::backdrop{background:rgba(20,20,20,.82)}
     ['뱀피르', '8곡', 'media/key/vam-title-card.jpg'],
     ['왕좌의 게임: 킹스로드', '4곡', 'media/key/credit/kingsroad.jpg']
   ];
-  document.getElementById('credits').innerHTML = CREDITS.map(([t, n, img]) =>
-    `<div class="cr"><div class="th"><img src="${img}" alt="" loading="lazy"></div><div class="tx"><b>${t}<small>${n}</small></b></div></div>`).join('');
+  document.getElementById('credits').innerHTML = CREDITS.map(([t, n]) =>
+    `<div class="cr"><b>${t}</b><span>${n}</span></div>`).join('');
 
   // 영상 팝업
   const dlg = document.getElementById('dlg'), player = document.getElementById('player'), desc = document.getElementById('desc');
